@@ -3,9 +3,11 @@ const mongoose=require("mongoose");
 require('dotenv').config();
 const app=express();
 const PORT=process.env.PORT || 3000;
+const autenticationRoutes=require('./routes/autenticationRoutes.js');
 
 //middleware
 app.use(express.json());
+app.use('/api/autentication', autenticationRoutes);
 
 
 //controllo in locale su localhost velocemente
