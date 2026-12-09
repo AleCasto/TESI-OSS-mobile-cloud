@@ -4,10 +4,11 @@ const mongoose=require("mongoose");
 const app=express();
 const PORT=process.env.PORT || 3000;
 const autenticationRoutes=require('./routes/autenticationRoutes.js');
-
+const pazienteRoutes=require('./routes/pazienteRoutes.js');
 //middleware
 app.use(express.json());
 app.use('/api/autentication', autenticationRoutes);
+app.use('/api/pazienti', pazienteRoutes);
 
 
 //controllo in locale su localhost velocemente
