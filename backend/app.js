@@ -5,9 +5,13 @@ const app=express();
 const PORT=process.env.PORT || 3000;
 const autenticationRoutes=require('./routes/autenticationRoutes.js');
 const pazienteRoutes=require('./routes/pazienteRoutes.js');
+const terapiaRoutes=require('./routes/terapiaRoutes.js');
+
+
 //middleware
 app.use(express.json());
 app.use('/api/autentication', autenticationRoutes);
+app.use('/api/terapie', terapiaRoutes);
 app.use('/api/pazienti', pazienteRoutes);
 
 
