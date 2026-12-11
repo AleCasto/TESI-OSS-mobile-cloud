@@ -1,5 +1,4 @@
 const mongoose=require("mongoose");
-const { type } = require("node:os");
 
 const attivitaSchema= new mongoose.Schema({
     turno:{
