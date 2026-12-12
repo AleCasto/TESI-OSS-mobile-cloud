@@ -9,6 +9,7 @@ const terapiaRoutes=require('./routes/terapiaRoutes.js');
 const turnoRoutes= require("./routes/turnoRoutes.js");
 const attivitaRoutes = require("./routes/attivitaRoutes.js");
 
+
 //middleware
 app.use(express.json());
 app.use('/api/autentication', autenticationRoutes);
@@ -16,12 +17,6 @@ app.use('/api/terapie', terapiaRoutes);
 app.use('/api/pazienti', pazienteRoutes);
 app.use("/api/turni",turnoRoutes);
 app.use("/api/attivita", attivitaRoutes);
-
-//controllo in locale su localhost velocemente
-app.get('/', (req,res)=>{
-    res.send("Tesi");
-});
-//controllo in locale su localhost velocemente
 
 //avvio del server
 mongoose.connect(process.env.MONG_URI).then(()=>{
