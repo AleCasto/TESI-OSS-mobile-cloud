@@ -1,6 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
-
+//import { StyleSheet, Text, View } from 'react-native';
+export { default } from "./src/App";
+import { authStyles } from "../src/styles/stile";
 export default function App() {
   return (
     <View style={styles.container}>

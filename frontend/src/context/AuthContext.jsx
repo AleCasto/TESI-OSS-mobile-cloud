@@ -13,7 +13,7 @@ export function AuthProvider({ children}){
         try{
             const data= await loginApi(email.trim(), psw);
             const authToken= data.token || null;
-            const userData= data.utente || data.operatore || data.user || { email : email.trim(),ruolo: data.ruolo || "OSS",};
+            const userData= data.utente || data.operatore || data.user || { email : email.trim(), ruolo: data.ruolo || "OSS",};
 
             setToken(authToken);
             setUtente(userData);
@@ -41,7 +41,7 @@ export function AuthProvider({ children}){
         setToken(null);
         setUtente(null);
     };
-    return (<AuthContext.Provider value={{token,utente,loading,isAuthenticated: Boolean(token), login, registrazione, logout,}}> {children}</AuthContext.Provider>);
+    return (<AuthContext.Provider value={{token,utente,loading,isAutenticato: Boolean(token), login, registrazione, logout,}}> {children}</AuthContext.Provider>);
 }
 export function useAuth(){
     const context=useContext(AuthContext);
