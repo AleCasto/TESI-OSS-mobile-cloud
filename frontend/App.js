@@ -1,7 +1,5 @@
-import { StatusBar } from 'expo-status-bar';
-//import { StyleSheet, Text, View } from 'react-native';
-export { default } from "./src/App";
-import { authStyles } from "../src/styles/stile";
+/*import { StatusBar } from 'expo-status-bar';
+import { authStyles as styles} from "../src/styles/stile";
 export default function App() {
   return (
     <View style={styles.container}>
@@ -9,13 +7,5 @@ export default function App() {
       <StatusBar style="auto" />
     </View>
   );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+}*/
+export { default } from "./src/App";

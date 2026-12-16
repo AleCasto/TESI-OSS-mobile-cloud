@@ -167,3 +167,151 @@ export const authStyles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+export const terapieStyles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#f8fafc",
+    paddingTop: 48,
+  },
+  topBar: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingBottom: 14,
+    borderBottomWidth: 1,
+    borderBottomColor: "#e2e8f0",
+    backgroundColor: "#ffffff",
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: "#0f172a",
+  },
+  subtitle: {
+    fontSize: 13,
+    color: "#64748b",
+    marginTop: 2,
+  },
+  logoutBtn: {
+    backgroundColor: "#e2e8f0",
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 8,
+  },
+  logoutText: {
+    color: "#0f172a",
+    fontWeight: "600",
+    fontSize: 13,
+  },
+  listContent: {
+    padding: 16,
+    flexGrow: 1,
+  },
+  center: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 24,
+  },
+  loadingText: {
+    marginTop: 10,
+    color: "#475569",
+    fontSize: 14,
+  },
+  emptyText: {
+    color: "#64748b",
+    fontSize: 15,
+    textAlign: "center",
+  },
+  errorBox: {
+    margin: 16,
+    marginBottom: 0,
+    padding: 12,
+    borderRadius: 10,
+    backgroundColor: "#fee2e2",
+    borderWidth: 1,
+    borderColor: "#fca5a5",
+  },
+  errorText: {
+    color: "#991b1b",
+    fontSize: 14,
+    marginBottom: 8,
+  },
+  retryBtn: {
+    alignSelf: "flex-start",
+    backgroundColor: "#991b1b",
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 6,
+  },
+  retryText: {
+    color: "#ffffff",
+    fontWeight: "600",
+    fontSize: 12,
+  },
+  card: {
+    backgroundColor: "#ffffff",
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: "#e2e8f0",
+  },
+  cardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 6,
+  },
+  farmaco: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#0f172a",
+    flex: 1,
+    marginRight: 8,
+  },
+  badge: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: "#1e40af",
+    backgroundColor: "#dbeafe",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+    overflow: "hidden",
+  },
+  meta: {
+    fontSize: 14,
+    color: "#475569",
+    marginBottom: 2,
+  },
+  actions: {
+    flexDirection: "row",
+    gap: 8,
+    marginTop: 12,
+  },
+  btn: {
+    flex: 1,
+    paddingVertical: 9,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  btnOk: {
+    backgroundColor: "#15803d",
+  },
+  btnWarn: {
+    backgroundColor: "#b45309",
+  },
+  btnNo: {
+    backgroundColor: "#b91c1c",
+  },
+  btnDisabled: {
+    opacity: 0.5,
+  },
+  btnText: {
+    color: "#ffffff",
+    fontSize: 12,
+    fontWeight: "700",
+  },
+});
