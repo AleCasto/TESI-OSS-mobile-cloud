@@ -442,3 +442,7 @@ export const stili= StyleSheet.create({
     textAlign: "center",
   },
 })
+export const stileCalendario = StyleSheet.create({
+  contenitore: { flex: 1, paddingTop: 40, backgroundColor: '#fff' },
+  testo: { textAlign: 'center', marginTop: 20, fontSize: 16 },
+});
