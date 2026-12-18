@@ -315,3 +315,130 @@ export const terapieStyles = StyleSheet.create({
     fontWeight: "700",
   },
 });
+
+export const homeStyles = StyleSheet.create({
+  container: {
+    padding: 20,
+    paddingBottom: 32,
+  },
+  greeting: {
+    fontSize: 16,
+    color: "#6b7280",
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#111827",
+    marginBottom: 20,
+  },
+  profileCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#ffffff",
+    borderRadius: 14,
+    padding: 16,
+    marginBottom: 24,
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
+  },
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: "#dbeafe",
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 14,
+  },
+  profileInfo: {
+    flex: 1,
+  },
+  profileRole: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: "#2563eb",
+    marginBottom: 2,
+  },
+  profileDetail: {
+    fontSize: 14,
+    color: "#4b5563",
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#111827",
+    marginBottom: 12,
+  },
+  kpiRow: {
+    flexDirection: "row",
+    gap: 12,
+  },
+  kpiCard: {
+    flex: 1,
+    backgroundColor: "#ffffff",
+    borderRadius: 14,
+    padding: 16,
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#e5e7eb",
+  },
+  kpiNumber: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: "#111827",
+    marginTop: 8,
+  },
+  kpiLabel: {
+    fontSize: 13,
+    color: "#6b7280",
+    textAlign: "center",
+    marginTop: 4,
+  },
+});
+export const stili= StyleSheet.create({
+  contenitore: {
+    flex: 1,
+    backgroundColor: "#f3f4f6",
+  },
+  areaContenuto: {
+    flex: 1,
+  },
+  barraSchede: {
+    flexDirection: "row",
+    backgroundColor: "#ffffff",
+    borderTopWidth: 1,
+    borderTopColor: "#e5e7eb",
+    paddingVertical: 8,
+  },
+  voceScheda: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  etichettaScheda: {
+    fontSize: 11,
+    color: "#6b7280",
+    marginTop: 2,
+  },
+  etichettaAttiva: {
+    color: "#2563eb",
+    fontWeight: "600",
+  },
+  provvisoria: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 24,
+  },
+  titoloProvvisorio: {
+    fontSize: 22,
+    fontWeight: "700",
+    color: "#111827",
+    marginBottom: 8,
+  },
+  descrizioneProvvisoria: {
+    fontSize: 14,
+    color: "#6b7280",
+    textAlign: "center",
+  },
+})

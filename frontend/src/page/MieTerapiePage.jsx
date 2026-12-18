@@ -1,8 +1,7 @@
 import { useCallback,useEffect,useState } from "react";
 import{ ActivityIndicator,Alert,FlatList,Pressable,RefreshControl,Text,View,} from "react-native";
 import{ useAuth} from "../context/AuthContext";
-import { getMieTerapie, registraEsitoTerapia } from "../service/api";
-import Terapie from "../components/Terapie.jsx";
+import { getMieTerapie, registrazioneEsitoTer} from "../service/api";
 import { terapieStyles as styles } from "../styles/stile";
 
 export default function MieTerapiePage(){
@@ -43,11 +42,11 @@ export default function MieTerapiePage(){
         if (!token || !terapiaId) return;
         setSubmittingId(terapiaId);
         try {
-        await registrazioneEsitoTer(token, { terapiaId, stato });
-        Alert.alert("Esito registrato", `Terapia segnata come "${stato}".`);
-        await caricaTerapie(true);
+            await registrazioneEsitoTer(token, { terapiaId, stato });
+            Alert.alert("Esito registrato", `Terapia segnata come "${stato}".`);
+            await caricaTerapie(true);
         } catch (err) {
-        Alert.alert("Errore", err.message || "Impossibile registrare l'esito.");
+            Alert.alert("Errore", err.message || "Impossibile registrare l'esito.");
         } finally {
         setSubmittingId(null);
         }
@@ -58,9 +57,7 @@ export default function MieTerapiePage(){
         <View style={styles.topBar}>
             <View>
             <Text style={styles.title}>Mie Terapie</Text>
-            <Text style={styles.subtitle}>
-                {user?.nome ? `Operatore: ${user.nome}` : "Turno OSS"}
-            </Text>
+            <Text style={styles.subtitle}>{user?.nome ? `Operatore: ${user.nome}` : "Turno OSS"}</Text>
             </View>
 
             <Pressable style={styles.logoutBtn} onPress={logout}>
@@ -94,9 +91,7 @@ export default function MieTerapiePage(){
             }
             ListEmptyComponent={
                 <View style={styles.center}>
-                <Text style={styles.emptyText}>
-                    Nessuna terapia assegnata al momento.
-                </Text>
+                <Text style={styles.emptyText}>Nessuna terapia assegnata al momento.</Text>
                 </View>
             }
             renderItem={({ item }) => {

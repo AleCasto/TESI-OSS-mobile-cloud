@@ -41,7 +41,7 @@ export function AuthProvider({ children}){
         setToken(null);
         setUtente(null);
     };
-    return (<AuthContext.Provider value={{token,utente,loading,isAutenticato: Boolean(token), login, registrazione, logout,}}> {children}</AuthContext.Provider>);
+    return (<AuthContext.Provider value={{token,utente,loading,isAutenticato: Boolean(token), login, registrazione, logout,}}>{children}</AuthContext.Provider>);
 }
 export function useAuth(){
     const context=useContext(AuthContext);
