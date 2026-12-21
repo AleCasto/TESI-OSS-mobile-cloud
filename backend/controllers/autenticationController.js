@@ -43,7 +43,7 @@ async function login(req,res){
             return res.status(400).json({ message: "Credenziali non valide" });
         }
         const token=jwt.sign({id: operatoreDB._id, email: operatoreDB.email, ruolo: operatoreDB.ruolo, contesto: operatoreDB.contesto}, process.env.JWT_SECRET, {expiresIn: '8h'});
-        res.status(200).json({ message: "Login effettuato con successo", token });
+        res.status(200).json({ message: "Login effettuato con successo", token, utente:{id:operatoreDB._id,nome:operatoreDB.nome,cognome:operatoreDB.cognome,email:operatoreDB.email,ruolo:operatoreDB.ruolo,contesto:operatoreDB.contesto}});
     }catch(err){
         res.status(500).json({ message: "Errore nel login dell'operatore", error: err });
     }

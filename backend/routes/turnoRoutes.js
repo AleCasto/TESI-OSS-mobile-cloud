@@ -11,4 +11,6 @@ router.post("/",autenticazione,verificaRuolo(["ADMIN"]),turnoController.creaTurn
 
 router.put("/:id",autenticazione,verificaRuolo(["ADMIN"]),turnoController.aggiornaTurno);
 
+router.delete("/:id",autenticazione,verificaRuolo(["ADMIN"]),turnoController.eliminaTurno);
+
 module.exports=router;

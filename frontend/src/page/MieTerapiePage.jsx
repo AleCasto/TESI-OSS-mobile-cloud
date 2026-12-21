@@ -1,11 +1,11 @@
-import { useCallback,useEffect,useState } from "react";
+import { useActionState, useCallback,useEffect,useState } from "react";
 import{ ActivityIndicator,Alert,FlatList,Pressable,RefreshControl,Text,View,} from "react-native";
 import{ useAuth} from "../context/AuthContext";
 import { getMieTerapie, registrazioneEsitoTer} from "../service/api";
 import { terapieStyles as styles } from "../styles/stile";
 
 export default function MieTerapiePage(){
-    const {token, user, logout}= useAuth();
+    const {token, utente, logout}= useAuth();
     const [terapie, setTerapie] = useState([]);
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
@@ -57,7 +57,7 @@ export default function MieTerapiePage(){
         <View style={styles.topBar}>
             <View>
             <Text style={styles.title}>Mie Terapie</Text>
-            <Text style={styles.subtitle}>{user?.nome ? `Operatore: ${user.nome}` : "Turno OSS"}</Text>
+            <Text style={styles.subtitle}>{utente?.nome ? `Operatore: ${utente.nome}` : "Turno OSS"}</Text>
             </View>
 
             <Pressable style={styles.logoutBtn} onPress={logout}>
@@ -97,7 +97,7 @@ export default function MieTerapiePage(){
             renderItem={({ item }) => {
                 const itemId = item._id || item.id;
                 return (
-                <TerapiaCard
+                <Terapie
                     terapia={item}
                     disabled={submittingId === itemId}
                     onEsito={handleEsito}
