@@ -32,3 +32,35 @@ export async function registrazioneEsitoTer(token, payload){
     });
     return Risposta(risposta);
 }
+
+
+
+
+function intestazioni(token) {
+    return { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) };
+}
+
+export async function getTurniApi(token) {
+    const risposta = await fetch(`${BASE_URL}/api/turni`, { method: "GET", headers: intestazioni(token) });
+    return Risposta(risposta);
+}
+
+export async function creaTurnoApi(token, payload) {
+    const risposta = await fetch(`${BASE_URL}/api/turni`, { method: "POST", headers: intestazioni(token), body: JSON.stringify(payload) });
+    return Risposta(risposta);
+}
+
+export async function aggiornaTurnoApi(token, id, payload) {
+    const risposta = await fetch(`${BASE_URL}/api/turni/${id}`, { method: "PUT", headers: intestazioni(token), body: JSON.stringify(payload) });
+    return Risposta(risposta);
+}
+
+export async function eliminaTurnoApi(token, id) {
+    const risposta = await fetch(`${BASE_URL}/api/turni/${id}`, { method: "DELETE", headers: intestazioni(token) });
+    return Risposta(risposta);
+}
+
+export async function getOperatoriApi(token) {
+    const risposta = await fetch(`${BASE_URL}/api/operatori`, { method: "GET", headers: intestazioni(token) });
+    return Risposta(risposta);
+}
