@@ -4,13 +4,11 @@ const operatoreSchema= new mongoose.Schema({
     nome:{
         type: String,
         required:true,
-        unique: true,
 
     },
     cognome:{
         type: String,
-        unique: true,
-        require:true,
+        required:true,
         lowercase: true,
     },
     dataNascita:{
@@ -38,13 +36,13 @@ const operatoreSchema= new mongoose.Schema({
     psw:{
         type: String,
         required:true,
-        unique:true,
         minlength: 7,
     },
     numeroTelefono:{
-        type: Number,
+        type: String,
         required:true,
         maxlength:10,
+        unique:true,
     },
 
 });

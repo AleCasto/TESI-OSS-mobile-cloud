@@ -443,6 +443,139 @@ export const stili= StyleSheet.create({
   },
 })
 export const stileCalendario = StyleSheet.create({
-  contenitore: { flex: 1, paddingTop: 40, backgroundColor: '#fff' },
-  testo: { textAlign: 'center', marginTop: 20, fontSize: 16 },
+  contenitore: { 
+    flex: 1, 
+    paddingTop: 40, 
+    backgroundColor: '#fff' 
+  },
+  testo: { 
+    textAlign: 'center',
+    marginTop: 20,
+    fontSize: 16 
+  },
+  titoloGiorno: { 
+    fontSize: 16,
+    fontWeight: '700',
+    marginHorizontal: 16,
+    marginTop: 12,
+    marginBottom: 8,
+    color: '#111827' 
+  },
+  lista: { 
+    flex: 1, 
+    paddingHorizontal: 16 
+  },
+  vuoto: { 
+    textAlign: 'center',
+    color: '#6b7280', 
+    marginTop: 16 
+  },
+  cardTurno: { 
+    backgroundColor: '#f3f4f6',
+    borderRadius: 12, 
+    padding: 12, 
+    marginBottom: 10
+  },
+  cardTitolo: { 
+    fontSize: 15, 
+    fontWeight: '700', 
+    color: '#111827' 
+  },
+  cardTesto: { 
+    fontSize: 14, 
+    color: '#374151',
+    marginTop: 2
+  },
+  rigaAzioni: { 
+    flexDirection: 'row',
+    gap: 16,
+    marginTop: 8 
+  },
+  azioneModifica: { 
+    color: '#2563eb',
+    fontWeight: '600' 
+  },
+  azioneElimina: { 
+    color: '#dc2626',
+    fontWeight: '600' 
+  },
+  bottonePrimario: {
+    backgroundColor: '#2563eb',
+    margin: 16,
+    padding: 14, 
+    borderRadius: 12, 
+    alignItems: 'center' 
+  },
+  bottonePrimarioTesto: {
+    color: '#fff',
+    fontWeight: '700',
+    fontSize: 15 
+  },
+  modaleSfondo: {
+    flex: 1, 
+    backgroundColor: 'rgba(0,0,0,0.4)', 
+    justifyContent: 'flex-end' 
+  },
+  modaleContenuto: { 
+    backgroundColor: '#fff', 
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 20, 
+    maxHeight: '90%' 
+  },
+  modaleTitolo: {
+    fontSize: 18,
+    fontWeight: '700', 
+    marginBottom: 12 
+  },
+  etichetta: { 
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#374151', 
+    marginTop: 12, 
+    marginBottom: 6 
+  },
+  input: { 
+    borderWidth: 1,
+    borderColor: '#d1d5db',
+    borderRadius: 10,
+    padding: 10, 
+    fontSize: 15 
+  },
+  rigaScelte: { 
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8 
+  },
+  scelta: {
+    borderWidth: 1,
+    borderColor: '#d1d5db',
+    borderRadius: 20,
+    paddingVertical: 6,
+    paddingHorizontal: 12 
+  },
+  sceltaAttiva: {
+    backgroundColor: '#2563eb',
+    borderColor: '#2563eb' 
+  },
+  sceltaTesto: {
+    color: '#374151' 
+  },
+  sceltaTestoAttivo: {
+    color: '#fff',
+    fontWeight: '600' 
+  },
+  rigaBottoniModale: { 
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 20 
+  },
+  bottoneAnnulla: { 
+    flex: 1, 
+    padding: 14,
+    borderRadius: 12, 
+    alignItems: 'center', 
+    borderWidth: 1, 
+    borderColor: '#d1d5db' 
+  },
 });
