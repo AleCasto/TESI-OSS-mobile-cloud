@@ -4,7 +4,6 @@ const operatoreSchema= new mongoose.Schema({
     nome:{
         type: String,
         required:true,
-
     },
     cognome:{
         type: String,

@@ -1,5 +1,6 @@
-import React, { useCallback, useMemo, useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, Pressable } from 'react-native';
+import { Picker } from '@react-native-picker/picker';
+import React, { useCallback, useMemo, useState,useEffect  } from 'react';
+import { View, Text, ScrollView, ActivityIndicator, Pressable, Modal, TextInput, Alert} from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 import { getTurniApi, creaTurnoApi,aggiornaTurnoApi,eliminaTurnoApi, getOperatoriApi } from '../service/api';
@@ -61,7 +62,12 @@ export default function SchermataCalendario(){
         if(!èAdmin || !token){
             return;
         }
-        getOperatoriApi(token).then((dati)=> impostaOperatori(Array.isArray(dati) ? dat: dati.operatori || [])).catch(()=>{});
+        getOperatoriApi(token).then((dati)=> { const lista=Array.isArray(dati) ? dati: dati.operatori || dati.data || [];
+        console.log('operatori riceviti', lista.length);
+        impostaOperatori(lista);
+        }).catch((err)=>{
+            Alert.alert('Errore operatori', err. message || 'Impossibile caricare gli operatori.');
+        });
     }, [èAdmin, token]);
     
     const dateSegnate =useMemo(()=>{
@@ -73,6 +79,14 @@ export default function SchermataCalendario(){
         return segnate;
     },[turni, giornoSelezionato]);
 
+    const operatoriFiltrati= useMemo(
+        () => operatori.filter((ogg)=> ogg.ruolo === 'OSS' && ogg.contesto === contestoScelto),
+        [operatori, contestoScelto]
+    );
+    const cambiaContesto=(contesto)=>{
+        impostaContestoScelto(contesto);
+        impostaOperatoreScelto('');
+    }
     const turniDelGiorno =turni.filter((turno)=> soloData(turno.data)=== giornoSelezionato);
 
     const apriNuovo =()=>{
@@ -151,7 +165,7 @@ export default function SchermataCalendario(){
 
             <ScrollView style ={stileCalendario.lista}>
                 {caricamento ? <ActivityIndicator color= "#2563eb" /> : null}
-                {!caricamento && turniDelGiorno.leght === 0 ?(<Text style={stileCalendario.vuoto}>Nessun turno in questo giorno</Text>): null}
+                {!caricamento && turniDelGiorno.length === 0 ?(<Text style={stileCalendario.vuoto}>Nessun turno in questo giorno</Text>): null}
                 {turniDelGiorno.map((turno)=> (
                     <View key={ turno._id}style={stileCalendario.cardTurno}>
                         <Text style={stileCalendario.cardTitolo}>{turno.oraInizio} - {turno.oraFine} - {turno.contesto}</Text>
@@ -179,24 +193,7 @@ export default function SchermataCalendario(){
                 <View style={stileCalendario.modaleSfondo}>
                     <View style={stileCalendario.modaleContenuto}>
                         <ScrollView keyboardShouldPersistTaps='handled'>
-                            <Text style={stileCalendario.modaleTitolo}>{turnoModifica ? 'Modifica tunro': 'Nuovo turno'}- {giornoSelezionato}</Text>
-                            <Text style={stileCalendario.etichetta}>Operatore</Text>
-
-                            <View style={stileCalendario.rigaScelte}>{operatori.map((operatore)=>{
-                                const attivo = operatoreScelto === operatore._id;
-                                return (
-                                    <Pressable key={operatore._id} style={[stileCalendario.scelta, attivo && stileCalendario.sceltaAttiva]} onPress={()=>impostaOperatoreScelt(operatore._id)}>
-                                        <Text style={[stileCalendario.sceltaTesto, attivo && stileCalendario.sceltaTestoAttivo]}>{operatore.nome} {operatore.cognome}</Text>
-                                    </Pressable>
-                                );
-                            })}
-                            </View>
-                            
-                            <Text style={stileCalendario.etichetta}>Ora Inizio </Text>
-                            <TextInput style={stileCalendario.input} value={oraInizio} onChangeText={impostaOraInizio} />
-                            
-                            <Text style={stileCalendario.etichetta}>Ora Fine </Text>
-                            <TextInput style={stileCalendario.input} value={oraFine} onChangeText={impostaOraFine} />
+                            <Text style={stileCalendario.modaleTitolo}>{turnoModifica ? 'Modifica turno': 'Nuovo turno'}- {giornoSelezionato}</Text>
                             
                             <Text style={stileCalendario.etichetta}>Contesto</Text>
               
@@ -204,12 +201,35 @@ export default function SchermataCalendario(){
                             {CONTESTI.map((contesto) => {
                              const attivo = contestoScelto === contesto;
                             return (
-                            <Pressable key={contesto} style={[stileCalendario.scelta, attivo && stileCalendario.sceltaAttiva]} onPress={() => impostaContestoScelto(contesto)}>
+                            <Pressable key={contesto} style={[stileCalendario.scelta, attivo && stileCalendario.sceltaAttiva]} onPress={() => cambiaContesto(contesto)}>
                                 <Text style={[stileCalendario.sceltaTesto, attivo && stileCalendario.sceltaTestoAttivo]}>{contesto}</Text>
                             </Pressable>
                             );
                             })}
                             </View>
+                            
+                            <Text style={stileCalendario.etichetta}>Operatore</Text>
+                            {operatoriFiltrati.length === 0 ? (
+                                <Text style= {stileCalendario.vuoto}> Nessun operatore OSS nel contesto "{contestoScelto}".</Text>
+                            ): (
+                                <View style={stileCalendario.pickerContenitore}>
+                                    <Picker selectedValue={operatoreScelto} onValueChange={(valore)=> impostaOperatoreScelto(valore)}>
+                                        <Picker.Item label="seleziona un operatore" value="" />
+                                        {
+                                            operatoriFiltrati.map((operatore)=>(
+                                                <Picker.Item key={operatore._id} label={`${operatore.nome} ${operatore.cognome}`} value={operatore._id} />
+                                        ))}
+                                    </Picker>
+                                </View>
+                            )}
+                            
+                            <Text style={stileCalendario.etichetta}>Ora Inizio </Text>
+                            <TextInput style={stileCalendario.input} value={oraInizio} onChangeText={impostaOraInizio} />
+                            
+                            <Text style={stileCalendario.etichetta}>Ora Fine </Text>
+                            <TextInput style={stileCalendario.input} value={oraFine} onChangeText={impostaOraFine} />
+                            
+                            
                             <Text style={stileCalendario.etichetta}>Note</Text>
                             <TextInput style={stileCalendario.input} value={note} onChangeText={impostaNote} multiline />
 

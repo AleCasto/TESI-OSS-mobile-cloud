@@ -26,10 +26,11 @@ const getOperatori = async (req,res) =>{
             }
             filtro.contesto=req.query.contesto;
         }
-        const operatori= (await Operatore.find(filtro).select("-password")).sort({cognome:1,nome:1});
+        const operatori= await Operatore.find(filtro).select("-password").sort({cognome:1,nome:1});
        res.status(200).json({message:"Operatori trovati con successo",operatori});
 
     }catch(err){
+          console.error("ERRORE GET OPERATORI:", err);
         res.status(500).json({message:"Errore nel recupero degli operatori", err: err.message});
     }
 };

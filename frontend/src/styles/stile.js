@@ -578,4 +578,10 @@ export const stileCalendario = StyleSheet.create({
     borderWidth: 1, 
     borderColor: '#d1d5db' 
   },
+  pickerContenitore: { 
+    borderWidth: 1, 
+    borderColor: '#d1d5db',
+    borderRadius: 10, 
+    overflow: 'hidden' 
+  },
 });
