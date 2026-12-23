@@ -1,5 +1,7 @@
 const Turno = require("../models/Turno.js");
 const Operatore= require("../models/Operatore.js");
+const { creaNotifica}= require("./notificaController.js");
+const formatoData= (d)=> new Date(d).toISOString().slice(0,10);
 
 const getRuolo=(req)=>(req.operatore?.ruolo || "").toUpperCase();
 const getOperatoreId= (req)=> req.operatore?.id;
@@ -18,6 +20,13 @@ const creaTurno = async  (req,res)=>{
         return res.status(404).json({message: "operatore non trovato"});
     }
     await turno.save();
+    await creaNotifica({
+        destinatario:turno.operatore,
+        tipo: "turnoAssegnato",
+        titolo: "nuovo turno assegnato",
+        messaggio:`hai un nuovo turno il ${formatoData(turno.data)} dalle ${turno.oraInizio} alle ${turno.oraFine} in ${turno.contesto}.`,
+        turno:turno._id,
+    });
     res.status(201).json({message: "turno creato con successo",turno})
 
     }catch(err){
@@ -73,6 +82,13 @@ const aggiornaTurno= async (req,res)=>{
         if(!turnoAggiornato){
             return res.status(404).json({message: "turno non trovato"});
         }
+        await creaNotifica({
+        destinatario:turnoAggiornato.operatore._id,
+        tipo: "turnoModificato",
+        titolo: "turno modificato",
+        messaggio:`Il tuo turno del ${formatoData(turnoAggiornato.data)} ora è dalle ${turnoAggiornato.oraInizio} alle ${turnoAggiornato.oraFine} in ${turnoAggiornato.contesto}.`,
+        turno:turnoAggiornato._id,
+        });
         res.status(200).json({ message: "turno aggiornato con successo", turno: turnoAggiornato});
     }catch(err){
         if(err.name==="CastError"){
@@ -92,6 +108,12 @@ const eliminaTurno =async (req,res)=>{
         if(!turnoEliminato){
             return res.status(404).json({message:"Turno non trovato"});
         }
+        await creaNotifica({
+            destinatario:turnoEliminato.operatore,
+            tipo: "turnoEliminato",
+            titolo: "turno eliminato",
+            messaggio:`il turno del ${formatoData(turnoEliminato.data)} dalle ${turnoEliminato.oraInizio} alle ${turnoEliminato.oraFine} in ${turnoEliminato.contesto} è stato cancellato.`,
+        });
         return res.status(200).json({message:"Turno eliminato con successo"});
     }catch(err){
         if(err.name==="CastError"){

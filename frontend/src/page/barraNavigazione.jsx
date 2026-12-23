@@ -1,19 +1,15 @@
-import React, { useState } from "react";
+import React, { useState,useEffect,useCallback } from "react";
 import { View, Text, Pressable} from "react-native";
 import { SafeAreaView} from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import HomePage from "./homePage";
 import MieTerapiePage from "./MieTerapiePage";
-import {stili} from "../styles/stile";
+import NotifichePage from "./notifichePage";
+import {useAuth} from"../context/AuthContext";
+import { NonLetteApi } from "../service/api";
+import {stili,notificheStyles} from "../styles/stile";
 import SchermataCalendario  from "./calendario";
-function SchermataProvvisoria({titolo, descrizione}){
-    return(
-        <View style={stili.placeholder}>
-            <Text style={stili.placeholderTitle}>{titolo}</Text>
-            <Text style={stili.placeholderText}>{descrizione}</Text>
-        </View>
-    );
-}
+
 
 const schede=[
     {key:"home",label: "Home",icona:"home",iconOutline:"home-outline"},
@@ -23,6 +19,26 @@ const schede=[
 ];
 export default function BarraNavigazione(){
     const [schedaAttiva, setSchedaAttiva]=useState("home");
+    const {token}= useAuth();
+    const [nonLette, setNonLette]= useState(0);
+
+    const aggiornaConteggio = useCallback(async()=>{
+        if(!token)
+            return;
+        try{
+            const dati= await NonLetteApi(token);
+            setNonLette(dati.numero || 0);
+        }catch(err){
+            //
+        }
+    },[token]);
+
+    useEffect(()=>{
+        aggiornaConteggio();
+        const intervallo= setInterval(aggiornaConteggio, 30000);
+        return()=> clearInterval (intervallo);
+    }, [aggiornaConteggio]);
+
     const mostraContenuto=()=>{
         switch(schedaAttiva){
             case "home":
@@ -30,7 +46,7 @@ export default function BarraNavigazione(){
             case "calendario":
                 return <SchermataCalendario/>
             case "notifiche":
-                return <SchermataProvvisoria titolo="Notifiche" descrizione="nessuna notifica" />;
+                return <NotifichePage aggiornaConteggio={aggiornaConteggio} />;
             case "terapie":
                 return <MieTerapiePage />;
             default:
@@ -46,7 +62,14 @@ export default function BarraNavigazione(){
                         const attiva= schedaAttiva === scheda.key;
                         return( 
                             <Pressable key={scheda.key} style={stili.voceScheda} onPress={()=> setSchedaAttiva(scheda.key)}>
-                                <Ionicons name={attiva ? scheda.icona:scheda.iconOutline} size={24}color={attiva ? "#2563eb": "#6b7280"}/>
+                                <View>
+                                    <Ionicons name={attiva ? scheda.icona:scheda.iconOutline} size={24}color={attiva ? "#2563eb": "#6b7280"}/>
+                                    {scheda.key === "notifiche" && nonLette> 0 ?(
+                                        <View style={notificheStyles.badge}>
+                                            <Text style={notificheStyles.badgeTesto}>{nonLette> 99 ? "99+": nonLette}</Text>
+                                        </View>
+                                    ): null}
+                                </View>
                                 <Text style={[stili.etichettaScheda, attiva && stili.etichettaAttiva]}>{scheda.label}</Text>
                             </Pressable>
                         );

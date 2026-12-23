@@ -1,4 +1,4 @@
-export const BASE_URL="http://192.168.1.42:3000";
+export const BASE_URL="http://192.168.1.43:3000";
 
 
 async function Risposta(risposta){
@@ -62,5 +62,29 @@ export async function eliminaTurnoApi(token, id) {
 
 export async function getOperatoriApi(token) {
     const risposta = await fetch(`${BASE_URL}/api/operatori`, { method: "GET", headers: intestazioni(token) });
+    return Risposta(risposta);
+}
+
+
+
+
+
+export async function getNoticheApi(token){
+    const risposta = await fetch (`${BASE_URL}/api/notifiche`, { method: "GET", headers: intestazioni(token) });
+    return Risposta(risposta);
+}
+
+export async function NonLetteApi(token){
+    const risposta = await fetch (`${BASE_URL}/api/notifiche/non-lette`, { method: "GET", headers: intestazioni(token) });
+    return Risposta(risposta);
+}
+
+export async function lettaApi(token){
+    const risposta = await fetch (`${BASE_URL}/api/notifiche/${id}/letta`, { method: "PATCH", headers: intestazioni(token) });
+    return Risposta(risposta);
+}
+
+export async function segnaTutteLetteApi(token){
+    const risposta = await fetch (`${BASE_URL}/api/notifiche/tutte/lette`,{ method: "PATCH", headers: intestazioni(token) });
     return Risposta(risposta);
 }

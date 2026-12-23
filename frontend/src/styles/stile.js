@@ -585,3 +585,79 @@ export const stileCalendario = StyleSheet.create({
     overflow: 'hidden' 
   },
 });
+
+export const notificheStyles = StyleSheet.create({
+  contenitore: { 
+    flex: 1,
+    backgroundColor: '#fff',
+    paddingTop: 20
+  },
+  intestazione: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    marginBottom: 8 
+  },
+  titolo: {
+    fontSize: 22, 
+    fontWeight: '700',
+    color: '#111827' 
+  },
+  segnaTutte: { 
+    color: '#2563eb',
+    fontWeight: '600' 
+  },
+  lista: { 
+    paddingHorizontal: 16,
+    paddingBottom: 20 
+  },
+  vuoto: { 
+    textAlign: 'center',
+    color: '#6b7280',
+    marginTop: 40 
+  },
+  card: {
+    backgroundColor: '#f3f4f6',
+    borderRadius: 12,
+    padding: 12, 
+    marginBottom: 10 
+  },
+  cardNonLetta: {
+    backgroundColor: '#eff6ff',
+    borderLeftWidth: 4,
+    borderLeftColor: '#2563eb' 
+  },
+  cardTitolo: {
+    fontSize: 15,
+    fontWeight: '700', 
+    color: '#111827' 
+  },
+  cardMessaggio: {
+    fontSize: 14, 
+    color: '#374151',
+    marginTop: 2 
+  },
+  cardData: {
+    fontSize: 12,
+    color: '#6b7280',
+    marginTop: 6 
+  },
+  badge: { 
+    position: 'absolute',
+    top: -4,
+    right: -10, 
+    backgroundColor: '#dc2626',
+    borderRadius: 10,
+    minWidth: 18, 
+    height: 18,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center' 
+  },
+  badgeTesto: { 
+    color: '#fff', 
+    fontSize: 11, 
+    fontWeight: '700'
+  },
+});
